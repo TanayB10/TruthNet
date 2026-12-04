@@ -1,0 +1,38 @@
+# Large model binaries & datasets (exceed GitHub 100 MB file limit)
+*.pth
+*.pt
+*.pkl
+*.joblib
+*.h5
+*.onnx
+*.safetensors
+*.mp4
+*.zip
+*.csv
+
+# Secrets & environment files
+.env
+.env.*
+IMP.txt
+*secret*
+*credentials*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+venv/
+.venv/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

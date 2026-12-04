@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthNet</title>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+
+
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+
+    --color-bg-1: rgba(29, 78, 216, 0.15);
+    --color-bg-2: rgba(180, 83, 9, 0.15);
+    --color-bg-3: rgba(21, 128, 61, 0.15);
+    --color-bg-4: rgba(185, 28, 28, 0.15);
+    --color-bg-5: rgba(107, 33, 168, 0.15);
+    --color-bg-6: rgba(194, 65, 12, 0.15);
+    --color-bg-7: rgba(190, 24, 93, 0.15);
+    --color-bg-8: rgba(8, 145, 178, 0.15);
+
+
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+  }
+}
+
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+    format('woff2');
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: var(--line-height-normal);
+  padding: var(--space-24);
+  min-height: 100vh;
+}
+
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+
+.header {
+  text-align: center;
+  margin-bottom: var(--space-32);
+}
+
+
+.header h1 {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+}
+
+
+.header p {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+}
+
+
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+  padding: var(--space-24);
+  margin-bottom: var(--space-24);
+  box-shadow: var(--shadow-sm);
+}
+
+
+.config-section {
+  margin-bottom: var(--space-24);
+}
+
+
+.config-toggle {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  padding: var(--space-8) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-weight: var(--font-weight-medium);
+}
+
+
+.config-toggle:hover {
+  color: var(--color-primary-hover);
+}
+
+
+.config-content {
+  margin-top: var(--space-16);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-border);
+}
+
+
+.config-content.hidden {
+  display: none;
+}
+
+
+.form-group {
+  margin-bottom: var(--space-20);
+}
+
+
+label {
+  display: block;
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-8);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+}
+
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: var(--space-12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+
+.note {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-8);
+}
+
+
+.btn {
+  width: 100%;
+  padding: var(--space-12) var(--space-24);
+  background-color: var(--color-primary);
+  color: var(--color-btn-primary-text);
+  border: none;
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+
+.btn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+
+.btn:active {
+  background-color: var(--color-primary-active);
+}
+
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+}
+
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--color-btn-primary-text);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+.result-section {
+  margin-top: var(--space-24);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--duration-normal) var(--ease-standard),
+              transform var(--duration-normal) var(--ease-standard);
+}
+
+
+.result-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.result-section.hidden {
+  display: none;
+}
+
+
+.verdict {
+  padding: var(--space-20);
+  border-radius: var(--radius-md);
+  border: 2px solid;
+  margin-bottom: var(--space-16);
+  text-align: center;
+}
+
+
+.verdict-label {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-8);
+}
+
+
+.verdict-confidence {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-12);
+}
+
+
+.verdict-description {
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+}
+
+
+.verdict.real {
+  background-color: rgba(76, 175, 80, 0.1);
+  border-color: #4CAF50;
+  color: #2E7D32;
+}
+
+
+.verdict.believable-fake {
+  background-color: rgba(255, 152, 0, 0.1);
+  border-color: #FF9800;
+  color: #E65100;
+}
+
+
+.verdict.obviously-fake {
+  background-color: rgba(244, 67, 54, 0.1);
+  border-color: #F44336;
+  color: #C62828;
+}
+
+
+@media (prefers-color-scheme: dark) {
+  .verdict.real {
+    background-color: rgba(76, 175, 80, 0.15);
+    color: #81C784;
+  }
+
+
+  .verdict.believable-fake {
+    background-color: rgba(255, 152, 0, 0.15);
+    color: #FFB74D;
+  }
+
+
+  .verdict.obviously-fake {
+    background-color: rgba(244, 67, 54, 0.15);
+    color: #E57373;
+  }
+}
+
+
+.disclaimer {
+  background-color: var(--color-bg-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+
+.disclaimer strong {
+  color: var(--color-text);
+}
+
+
+.error-message {
+  background-color: rgba(244, 67, 54, 0.1);
+  border: 1px solid #F44336;
+  color: #C62828;
+  padding: var(--space-12);
+  border-radius: var(--radius-base);
+  margin-bottom: var(--space-16);
+  font-size: var(--font-size-sm);
+}
+
+
+@media (prefers-color-scheme: dark) {
+  .error-message {
+    background-color: rgba(244, 67, 54, 0.15);
+    color: #E57373;
+  }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>TruthNet</h1>
+            <p>Enter a news article to verify its authenticity</p>
+        </header>
+
+
+        <div class="card">
+            <div class="config-section">
+                <button class="config-toggle" id="configToggle">
+                    <span id="configIcon">▶</span>
+                    <span>Model Configuration</span>
+                </button>
+                <div class="config-content hidden" id="configContent">
+                    <div class="form-group">
+                        <label for="modelPath">Model File Path (.pkl)</label>
+                        <input 
+                            type="text" 
+                            id="modelPath" 
+                            value="final_factcheck_pipeline.pkl"
+                            placeholder="final_factcheck_pipeline.pkl"
+                        >
+                        <div class="note">Model file must be in the same directory as the application</div>
+                    </div>
+                </div>
+            </div>
+
+
+            <form id="analysisForm">
+                <div class="form-group">
+                    <label for="articleTitle">Article Title *</label>
+                    <input 
+                        type="text" 
+                        id="articleTitle" 
+                        placeholder="e.g., NASA Announces New Mars Discovery"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="articleText">Article Text *</label>
+                    <textarea 
+                        id="articleText" 
+                        placeholder="e.g., Scientists at NASA's Jet Propulsion Laboratory announced today the discovery of ancient water channels on Mars, providing further evidence that the planet once had flowing water on its surface."
+                        required
+                    ></textarea>
+                </div>
+
+
+                <div id="errorContainer"></div>
+
+
+                <button type="submit" class="btn" id="analyzeBtn">
+                    <span id="btnText">Analyze Article</span>
+                </button>
+            </form>
+
+
+            <div class="result-section hidden" id="resultSection">
+                <div class="verdict" id="verdictCard">
+                    <div class="verdict-label" id="verdictLabel"></div>
+                    <div class="verdict-confidence" id="verdictConfidence"></div>
+                    <div class="verdict-description" id="verdictDescription"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="disclaimer">
+            <strong>⚠️ BACKEND CONNECTION ACTIVE:</strong> This application is now connected to your Python backend. Make sure app.py is running on localhost:5000.
+        </div>
+    </div>
+
+
+    <script>
+        // Configuration toggle
+        const configToggle = document.getElementById('configToggle');
+        const configContent = document.getElementById('configContent');
+        const configIcon = document.getElementById('configIcon');
+
+
+        configToggle.addEventListener('click', () => {
+            configContent.classList.toggle('hidden');
+            configIcon.textContent = configContent.classList.contains('hidden') ? '▶' : '▼';
+        });
+
+
+        // Analysis form handling
+        const analysisForm = document.getElementById('analysisForm');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const btnText = document.getElementById('btnText');
+        const resultSection = document.getElementById('resultSection');
+        const errorContainer = document.getElementById('errorContainer');
+
+
+        function showError(message) {
+            errorContainer.innerHTML = `<div class="error-message">${message}</div>`;
+        }
+
+
+        function clearError() {
+            errorContainer.innerHTML = '';
+        }
+
+
+        // THIS IS THE MODIFIED FUNCTION - Now calls Python backend
+        async function analyzeArticle(title, text) {
+            try {
+                // Call your Python backend
+                const response = await fetch('http://localhost:5000/predict', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        title: title,
+                        text: text
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Backend server not responding. Make sure app.py is running on localhost:5000.');
+                }
+                
+                const result = await response.json();
+                
+                // Map the backend result to frontend format
+                return {
+                    verdict: result.verdict || 'UNKNOWN',
+                    confidence: Math.round(result.confidence) || 0,
+                    description: result.details || 'Unable to analyze article.'
+                };
+            } catch (error) {
+                console.error('Error:', error);
+                throw error;
+            }
+        }
+
+
+        function displayResult(result) {
+            const verdictCard = document.getElementById('verdictCard');
+            const verdictLabel = document.getElementById('verdictLabel');
+            const verdictConfidence = document.getElementById('verdictConfidence');
+            const verdictDescription = document.getElementById('verdictDescription');
+
+
+            // Set verdict class
+            verdictCard.className = 'verdict';
+            if (result.verdict === 'REAL') {
+                verdictCard.classList.add('real');
+            } else if (result.verdict === 'BELIEVABLE FAKE') {
+                verdictCard.classList.add('believable-fake');
+            } else {
+                verdictCard.classList.add('obviously-fake');
+            }
+
+
+            // Set content
+            verdictLabel.textContent = result.verdict;
+            verdictConfidence.textContent = `Confidence: ${result.confidence}%`;
+            verdictDescription.textContent = result.description;
+
+
+            // Show result section with animation
+            resultSection.classList.remove('hidden');
+            setTimeout(() => {
+                resultSection.classList.add('show');
+            }, 10);
+        }
+
+
+        // THIS IS THE MODIFIED FORM HANDLER - Now async with try/catch
+        analysisForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearError();
+
+            const title = document.getElementById('articleTitle').value.trim();
+            const text = document.getElementById('articleText').value.trim();
+
+            // Validation
+            if (!title) {
+                showError('Please enter an article title.');
+                return;
+            }
+
+            if (!text) {
+                showError('Please enter the article text.');
+                return;
+            }
+
+            if (text.length < 20) {
+                showError('Article text is too short. Please enter at least 20 characters.');
+                return;
+            }
+
+            // Show loading state
+            analyzeBtn.disabled = true;
+            btnText.innerHTML = '<div class="loading"><div class="spinner"></div><span>Analyzing...</span></div>';
+            resultSection.classList.remove('show');
+            resultSection.classList.add('hidden');
+
+            try {
+                // Call the backend
+                const result = await analyzeArticle(title, text);
+                displayResult(result);
+            } catch (error) {
+                showError('Error: ' + error.message);
+            } finally {
+                // Reset button
+                analyzeBtn.disabled = false;
+                btnText.textContent = 'Analyze Article';
+            }
+        });
+
+
+        // Clear results when inputs change
+        document.getElementById('articleTitle').addEventListener('input', () => {
+            resultSection.classList.remove('show');
+        });
+
+
+        document.getElementById('articleText').addEventListener('input', () => {
+            resultSection.classList.remove('show');
+        });
+    </script>
+</body>
+</html>
